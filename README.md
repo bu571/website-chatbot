@@ -1,65 +1,63 @@
-# 🌐 Website-Based AI Chatbot (RAG Application)
+# Website Chatbot (RAG Based)
 
-## 📌 Project Overview
-This project is a **Website-Based AI Chatbot** built using **Python, Streamlit, and LangChain**.  
-The chatbot crawls any given website, converts its content into vector embeddings, stores them in a vector database, and answers user queries using **Retrieval-Augmented Generation (RAG)**.
+This project is a **Website Chatbot** built using **Retrieval Augmented Generation (RAG)**.  
+It intelligently answers user queries by retrieving relevant information from crawled
+website content and generating accurate responses using Large Language Models (LLMs).
 
-This project demonstrates real-world usage of **LLMs, embeddings, vector databases, and production-grade error handling**, making it suitable for real-world AI applications.
-
----
-
-## ⚠️ API Limitation & Error Handling Note
-Due to OpenAI API quota limitations or temporary API unavailability, the application displays a **graceful error message** instead of crashing.  
-
-This demonstrates **production-grade error handling**, ensuring:
-- Application stability  
-- Better user experience  
-- Safe handling of external AI service failures  
+The system combines **web crawling**, **vector embeddings**, and **semantic search**
+to provide context-aware answers.
 
 ---
 
 ## 🚀 Features
-- 🌍 Crawl and extract website content dynamically
-- 🧠 Convert website content into vector embeddings
-- 📦 Store embeddings in Chroma vector database
-- 🤖 Answer user questions using Retrieval-Augmented Generation (RAG)
-- 🛡️ Robust error handling for API failures and rate limits
-- 🖥️ Clean and interactive Streamlit UI
-
----
-
-## 🧠 Architecture (RAG Pipeline)
-1. User provides a website URL  
-2. Website content is crawled and cleaned  
-3. Text is converted into vector embeddings  
-4. Embeddings are stored in a Chroma vector database  
-5. User queries are embedded and matched using similarity search  
-6. Relevant context is passed to the LLM to generate accurate answers  
+- Website content crawling
+- Text preprocessing and chunking
+- Embedding generation using LLM embeddings
+- Vector database storage with ChromaDB
+- Semantic similarity search
+- Context-aware question answering
+- Modular and extensible architecture
 
 ---
 
 ## 🛠️ Tech Stack
-- **Frontend:** Streamlit  
-- **Backend:** Python  
-- **LLM Framework:** LangChain  
-- **Vector Database:** Chroma  
-- **Embeddings & LLM:** OpenAI API  
-- **Environment Management:** python-dotenv  
+- **Python**
+- **LangChain**
+- **ChromaDB**
+- **OpenAI / LLM**
+- **Flask / FastAPI**
+- **Streamlit** (for UI, if enabled)
 
 ---
 
-## ▶️ How to Run the Project
+## 📁 Project Structure
 
 ```bash
-# Create virtual environment
-python -m venv venv
+website-chatbot/
+│
+├── app.py                  # Main application entry point
+├── crawler.py              # Website crawling logic
+├── embeddings.py           # Embedding creation & vector storage
+├── requirements.txt        # Project dependencies
+├── README.md               # Project documentation
+│
+├── utils/
+│   └── helpers.py          # Utility/helper functions
+│
+├── config/
+│   └── settings.py         # Configuration settings
+│
+├── sample_data/
+│   └── urls.txt            # Sample URLs for crawling
+│
+├── screenshots/
+│   └── demo.png            # Application demo screenshot
 
-# Activate virtual environment (Windows)
-venv\Scripts\activate
 
-# Install dependencies
-pip install -r requirements.txt
+## ⚙️ Setup Instructions
 
-# Run the Streamlit application
-streamlit run app.py
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/bu571/website-chatbot.git
+cd website-chatbot
 
