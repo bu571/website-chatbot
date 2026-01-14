@@ -53,6 +53,12 @@ website-chatbot/
 ├── screenshots/
 │   └── demo.png            # Application demo screenshot
 
+## How to Run
+
+```bash
+pip install -r requirements.txt
+python app.py
+
 
 ## ⚙️ Setup Instructions
 
